@@ -29,9 +29,9 @@ Redis is a key-value database with content keeped in memory. Is used by ckanext-
 ``easyckan exec nano /etc/ckan/default/supervisor/harvest.conf``
 ```
 [program:harvest-gather]
-command=paster --plugin=ckanext-harvest harvester gather_consumer --config=/etc/ckan/default/development.ini
+command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester gather_consumer --config=/etc/ckan/default/development.ini
 
 [program:harvest-fetch]
-command=paster --plugin=ckanext-harvest harvester fetch_consumer --config=/etc/ckan/default/development.ini
+command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester fetch_consumer --config=/etc/ckan/default/development.ini
 
 ```
