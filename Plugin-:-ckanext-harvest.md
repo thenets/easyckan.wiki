@@ -26,12 +26,14 @@ Supervisor files should be placed in ``/etc/ckan/default/supervisor``.
 
 Redis is a key-value database with content keeped in memory. Is used by ckanext-archiver throw Celery.
 
-``easyckan exec nano /etc/ckan/default/supervisor/harvest.conf``
+``easyckan exec nano /etc/ckan/easyckan/plugins/harvest.supervisor``
 ```
 [program:harvest-gather]
 command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester gather_consumer --config=/etc/ckan/default/development.ini
+logfile=/var/log/supervisor/harvest-gather.log
 
 [program:harvest-fetch]
 command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester fetch_consumer --config=/etc/ckan/default/development.ini
+logfile=/var/log/supervisor/harvest-fetch.log
 
 ```
