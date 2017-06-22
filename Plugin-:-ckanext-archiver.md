@@ -48,18 +48,31 @@ REDIS_DB = 1
 REDIS_CONNECT_RETRY = True
 ```
 
-#### 7. Add Supervisor config file
+
+#### 7. Add Apache HTTP Server
+``easyckan exec nano /etc/ckan/easyckan/plugins/archiver.sh``
+```
+#!/bin/bash
+if [[ $(docker container ls | grep -i 'ckan-archiver') ]]; then
+  docker run -d --net=easyckan --name ckan-archiver -p 8082:80 \
+       -v "/var/lib/ckan/archiver":/usr/local/apache2/htdocs/ \
+       httpd:2.4-alpine
+fi
+```
+
+
+#### 8. Add Supervisor config file
 Supervisor files should be placed in ``/etc/ckan/default/supervisor``.
 
 Redis is a key-value database with content keeped in memory. Is used by ckanext-archiver throw Celery.
 
-``easyckan exec nano /etc/ckan/default/supervisor/redis.conf``
+``easyckan exec nano /etc/ckan/easyckan/plugins/redis.supervisor``
 ```
 [program:redis]
 command=redis-server
 ```
 
-``easyckan exec nano /etc/ckan/default/supervisor/archiver.conf``
+``easyckan exec nano /etc/ckan/easyckan/plugins/archiver.supervisor``
 ```
 [program:archiver]
 command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-archiver celeryd2 run all -c /etc/ckan/default/development.ini
