@@ -21,10 +21,16 @@ ckan.harvest.mq.hostname = ckan-supervisor
 ```
 
 
-#### 7. Add Supervisor config file
+#### Add Supervisor config file
 Supervisor files should be placed in ``/etc/ckan/default/supervisor``.
 
 Redis is a key-value database with content keeped in memory. Is used by ckanext-archiver throw Celery.
+
+``easyckan exec nano /etc/ckan/easyckan/plugins/redis.supervisor``
+```
+[program:redis]
+command=redis-server
+```
 
 ``easyckan exec nano /etc/ckan/easyckan/plugins/harvest.supervisor``
 ```
