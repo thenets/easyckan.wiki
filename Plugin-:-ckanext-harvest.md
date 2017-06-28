@@ -1,9 +1,10 @@
 ### Install ckanext-harvest
 
 #### 1. Install ckanext-harvest and dependences
-Enter on virtualenv:
+Enter on virtualenv and go to plugins dir:
 ```
 easyckan exec
+cd /usr/lib/ckan/default/src
 ```
 
 Install ckanext-harvest, dependeces and create database tables:
