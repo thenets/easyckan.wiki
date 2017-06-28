@@ -55,3 +55,8 @@ command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester fetc
 logfile=/var/log/supervisor/harvest-fetch.log
 
 ```
+
+#### 3. Restart EasyCKAN containers
+```
+easyckan repair
+```
