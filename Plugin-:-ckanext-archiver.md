@@ -67,11 +67,12 @@ ckanext-archiver.cache_url_root = http://localhost:8082
 ``easyckan exec nano /etc/ckan/easyckan/plugins/archiver.sh``
 ```
 #!/bin/bash
-if [[ $(docker container ls | grep -i 'ckan-archiver') ]]; then
-  docker run -d --net=easyckan --name ckan-archiver -p 8082:80 \
+
+# Remove old container if exists
+docker rm -f ckan-archiver 2> /dev/null
+docker run -d --net=easyckan --name ckan-archiver -p 8082:80 \
        -v "/var/lib/ckan/archiver":/usr/local/apache2/htdocs/ \
        httpd:2.4-alpine
-fi
 ```
 
 
