@@ -44,10 +44,10 @@ BROKER_BACKEND = redis
 BROKER_HOST = redis://ckan-supervisor/0
 BROKER_URL = redis://ckan-supervisor/0
 CELERY_RESULT_BACKEND = redis
-REDIS_HOST = ckan-supervisor
-REDIS_PORT = 6379
-REDIS_DB = 0
-REDIS_CONNECT_RETRY = True
+CELERY_REDIS_HOST = ckan-supervisor
+CELERY_REDIS_PORT = 6379
+CELERY_REDIS_DB = 0
+CELERY_REDIS_CONNECT_RETRY = True
 ```
 
 
@@ -68,11 +68,19 @@ ckanext-archiver.cache_url_root = http://localhost:8082
 ```
 #!/bin/bash
 
-# Remove old container if exists
-docker rm -f ckan-archiver 2> /dev/null
-docker run -d --net=easyckan --name ckan-archiver -p 8082:80 \
+# Reset permissions
+mkdir -p /var/lib/ckan/archiver
+touch /var/lib/ckan/archiver/nothing
+chown -R 5000.2 /var/lib/ckan/archiver
+chmod -R 776 /var/lib/ckan/archiver
+
+# Start apache server
+if ! [[ $(docker container ls | grep -i 'ckan-archiver') ]]; then
+  docker rm -f ckan-archiver 2> /dev/null
+  docker run -d --net=easyckan --name ckan-archiver -p 8082:80 \
        -v "/var/lib/ckan/archiver":/usr/local/apache2/htdocs/ \
        httpd:2.4-alpine
+fi
 ```
 
 
