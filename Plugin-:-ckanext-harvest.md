@@ -12,8 +12,9 @@ pip install -e git+https://github.com/ckan/ckanext-harvest.git#egg=ckanext-harve
 cd /usr/lib/ckan/default/src/ckanext-harvest/
 pip install -r pip-requirements.txt
 paster --plugin=ckanext-harvest harvester initdb --config=/etc/ckan/default/development.ini
+```
 
-Exit from virtualenv
+Exit from virtualenv:
 ```
 exit
 ```
