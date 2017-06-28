@@ -94,3 +94,8 @@ command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-archiver celeryd2 run 
 [program:report]
 command=sleep 120 && /usr/lib/ckan/default/bin/paster --plugin=ckanext-report report generate --config=/etc/ckan/default/development.ini
 ```
+
+#### 10. Restart EasyCKAN containers
+```
+easyckan repair
+```
