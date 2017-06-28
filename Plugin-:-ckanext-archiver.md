@@ -18,6 +18,7 @@ pip install -e git+http://github.com/ckan/ckanext-archiver.git#egg=ckanext-archi
 ```
 pip install -r /usr/lib/ckan/default/src/ckanext-archiver/requirements.txt
 pip install redis==2.10.1
+pip install celery==2.5.5
 ```
 
 #### 4. Now create the database tables:
@@ -40,16 +41,29 @@ Edit ``development.ini`` and paste the follow in content below the ``[DEFAULT]``
 ```
 [app:celery]
 BROKER_BACKEND = redis
-BROKER_HOST = redis://ckan-supervisor/1
+BROKER_HOST = redis://ckan-supervisor/0
+BROKER_URL = redis://ckan-supervisor/0
 CELERY_RESULT_BACKEND = redis
-REDIS_HOST = 127.0.0.1
+REDIS_HOST = ckan-supervisor
 REDIS_PORT = 6379
-REDIS_DB = 1
+REDIS_DB = 0
 REDIS_CONNECT_RETRY = True
 ```
 
 
-#### 7. Add Apache HTTP Server
+
+#### 7. Add Archiver configuration
+Edit ``development.ini`` and paste the follow in content below the ``ckan.plugins = [...]`` line.
+
+``easyckan exec nano /etc/ckan/default/development.ini``
+```
+# ckanext-archive
+ckanext-archiver.archive_dir = /var/lib/ckan/archiver
+ckanext-archiver.cache_url_root = http://localhost:8082
+```
+
+
+#### 8. Add Apache HTTP Server
 ``easyckan exec nano /etc/ckan/easyckan/plugins/archiver.sh``
 ```
 #!/bin/bash
@@ -61,7 +75,7 @@ fi
 ```
 
 
-#### 8. Add Supervisor config file
+#### 9. Add Supervisor config file
 Supervisor files should be placed in ``/etc/ckan/default/supervisor``.
 
 Redis is a key-value database with content keeped in memory. Is used by ckanext-archiver throw Celery.
@@ -78,5 +92,5 @@ command=redis-server
 command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-archiver celeryd2 run all -c /etc/ckan/default/development.ini
 
 [program:report]
-command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-report report generate --config=/etc/ckan/default/development.ini
+command=sleep 120 && /usr/lib/ckan/default/bin/paster --plugin=ckanext-report report generate --config=/etc/ckan/default/development.ini
 ```
