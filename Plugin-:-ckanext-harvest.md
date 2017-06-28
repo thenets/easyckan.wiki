@@ -1,13 +1,24 @@
 ### Install ckanext-harvest
 
+#### 1. Install ckanext-harvest and dependences
+Enter on virtualenv:
 ```
 easyckan exec
+```
+
+Install ckanext-harvest, dependeces and create database tables:
+```
 pip install -e git+https://github.com/ckan/ckanext-harvest.git#egg=ckanext-harvest
 cd /usr/lib/ckan/default/src/ckanext-harvest/
 pip install -r pip-requirements.txt
 paster --plugin=ckanext-harvest harvester initdb --config=/etc/ckan/default/development.ini
+
+Exit from virtualenv
+```
+exit
 ```
 
+#### 2. Add ckanext-harvest to config file.
 
 ``easyckan exec nano /etc/ckan/default/development.ini``
 ```
@@ -21,7 +32,7 @@ ckan.harvest.mq.hostname = ckan-supervisor
 ```
 
 
-#### Add Supervisor config file
+#### 2. Add Supervisor config file
 Supervisor files should be placed in ``/etc/ckan/default/supervisor``.
 
 Redis is a key-value database with content keeped in memory. Is used by ckanext-archiver throw Celery.
