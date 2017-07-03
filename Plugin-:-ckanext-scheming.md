@@ -1,4 +1,4 @@
-!ATTENTION! This plugins installer is experimental!
+# !ATTENTION! This plugins installer is experimental!
 
 Install:
 
