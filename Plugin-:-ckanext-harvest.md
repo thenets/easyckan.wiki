@@ -1,3 +1,5 @@
+!ATTENTION! This plugins installer is experimental!
+
 ### Install ckanext-harvest
 
 #### 1. Install ckanext-harvest and dependences
