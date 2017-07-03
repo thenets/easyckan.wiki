@@ -1,3 +1,5 @@
+!ATTENTION! This plugins installer is experimental!
+
 ## ckanext-qa
 
 
