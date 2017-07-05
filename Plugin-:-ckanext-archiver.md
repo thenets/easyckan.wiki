@@ -101,6 +101,7 @@ command=redis-server
 ```
 [program:archiver]
 command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-archiver celeryd2 run all -c /etc/ckan/default/development.ini
+user=ckan
 numprocs=1
 stdout_logfile=/tmp/ckanext-archiver.log
 stderr_logfile=/tmp/ckanext-archiver.log
@@ -110,6 +111,7 @@ startsecs=10
 
 [program:report]
 command=bash -c ". /usr/lib/ckan/default/bin/activate && while true; do sleep 600 ; /usr/lib/ckan/default/bin/paster --plugin=ckanext-report report generate --config=/etc/ckan/default/development.ini ; done"
+user=ckan
 numprocs=1
 stdout_logfile=/tmp/ckanext-report.log
 stderr_logfile=/tmp/ckanext-report.log
