@@ -57,6 +57,12 @@ logfile=/var/log/supervisor/harvest-gather.log
 command=/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester fetch_consumer --config=/etc/ckan/default/development.ini
 logfile=/var/log/supervisor/harvest-fetch.log
 
+[program:harvest-run]
+command=sh -c "/usr/lib/ckan/default/bin/paster --plugin=ckanext-harvest harvester run --config=/etc/ckan/default/development.ini && sleep 60"
+logfile=/var/log/supervisor/harvest-run.log
+autorestart=true
+
+
 ```
 
 #### 3. Restart EasyCKAN containers
